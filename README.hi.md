@@ -11,7 +11,7 @@
 
 *कोई लॉगिन नहीं, कोई स्क्रैपिंग नहीं, कोई CNKI API नहीं (इस उद्देश्य के लिए कोई सार्वजनिक API नहीं है)। प्लगइन RIS/EndNote-शैली या लेबल किए गए टेक्स्ट निर्यात पढ़ता है, स्थिर रिकॉर्ड ids देता है, GB/T 7714-2015 (顺序编码制) या APA 7 में फ़ॉर्मैट करता है, और संरचनात्मक सत्यापन चलाता है।*
 
-[English](README.md) · [简体中文](README-zh.md) · [Español](README-es.md) · [Português](README-pt.md) · [हिन्दी](README-hi.md)
+[English](README.md) · [简体中文](README.zh.md) · [Español](README.es.md) · [Português](README.pt.md) · [हिन्दी](README.hi.md)
 
 [![License](https://img.shields.io/badge/license-Apache%202.0-blue.svg)](LICENSE)
 [![Node](https://img.shields.io/badge/node-%5E22.19%20%7C%7C%20%3E%3D24.9-brightgreen.svg)]()
