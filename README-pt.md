@@ -1,8 +1,8 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-source-cnki-hero-en-dark.webp">
-  <img src="docs/assets/dsh-source-cnki-hero-en-light.webp" width="100%" alt="dsh-source-cnki: um registro RIS exportado e validado estruturalmente — o campo journal foi removido e o registro é reportado como missing_journal em vez de inventar um nome de periódico, com ids estáveis e a exportação como fonte da verdade">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-source-cnki/main/docs/assets/dsh-source-cnki-hero-en-dark.webp">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-source-cnki/main/docs/assets/dsh-source-cnki-hero-en-light.webp" width="100%" alt="dsh-source-cnki: um registro RIS exportado e validado estruturalmente — o campo journal foi removido e o registro é reportado como missing_journal em vez de inventar um nome de periódico, com ids estáveis e a exportação como fonte da verdade">
 </picture>
 
 # dsh-source-cnki
@@ -31,8 +31,8 @@ O CNKI não tem API pública para este propósito. Por isso este plugin **não**
 - **`cnki_check`** — validação estrutural: título/periódico/ano/autores ausentes, ano implausível, DOI malformado, páginas não numéricas, duplicatas, periódico sem volume nem número.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-source-cnki-flow-v5-dark.svg">
-  <img src="docs/assets/dsh-source-cnki-flow-v5-light.svg" width="100%" alt="dsh-source-cnki estrutura: uma exportação RIS ou rotulada é analisada em registros com ids estáveis, formatada como citações GB/T 7714-2015 ou APA 7, e validada estruturalmente — campos ausentes são reportados, nunca inventados, e nenhuma rede é usada">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-source-cnki/main/docs/assets/dsh-source-cnki-flow-v5-dark.svg">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-source-cnki/main/docs/assets/dsh-source-cnki-flow-v5-light.svg" width="100%" alt="dsh-source-cnki estrutura: uma exportação RIS ou rotulada é analisada em registros com ids estáveis, formatada como citações GB/T 7714-2015 ou APA 7, e validada estruturalmente — campos ausentes são reportados, nunca inventados, e nenhuma rede é usada">
 </picture>
 
 *Estrutura: analisar → formatar → validar; `records[]` e `citations[]` são as duas saídas, `validateRecords` reporta problemas estruturais, e nada é inventado quando um campo falta. Os rótulos de token dentro do diagrama são os nomes reais de funções e campos, então a mesma imagem serve aos cinco idiomas.*
@@ -106,7 +106,7 @@ dsh --profile <name> --dump-config | grep dsh-source-cnki
 
 ## Avaliação
 
-![dsh-source-cnki suíte de testes: a execução TAP real sobre importação, formatação GB/T 7714 e APA 7, e validação estrutural — sem rede e sem acesso ao CNKI](docs/assets/dsh-source-cnki-demo.gif)
+![dsh-source-cnki suíte de testes: a execução TAP real sobre importação, formatação GB/T 7714 e APA 7, e validação estrutural — sem rede e sem acesso ao CNKI](https://raw.githubusercontent.com/PerryLink/dsh-source-cnki/main/docs/assets/dsh-source-cnki-demo.gif)
 
 *Animado: a execução real de `pnpm test --reporter=tap-flat` da suíte importação → GB/T 7714 / APA 7 → validação (sem rede, sem acesso ao CNKI; reexecutada em 2026-11-21). Cada linha `ok` é um teste da suíte; os tempos são desta execução.*
 

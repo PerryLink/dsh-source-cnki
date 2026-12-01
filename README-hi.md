@@ -1,8 +1,8 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-source-cnki-hero-en-dark.webp">
-  <img src="docs/assets/dsh-source-cnki-hero-en-light.webp" width="100%" alt="dsh-source-cnki: एक निर्यात किया गया RIS रिकॉर्ड संरचनात्मक रूप से सत्यापित — journal फ़ील्ड हटा दिया गया था और रिकॉर्ड को पत्रिका का नाम गढ़ने के बजाय missing_journal के रूप में रिपोर्ट किया जाता है, साथ में स्थिर ids और निर्यात ही सत्य का स्रोत">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-source-cnki/main/docs/assets/dsh-source-cnki-hero-en-dark.webp">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-source-cnki/main/docs/assets/dsh-source-cnki-hero-en-light.webp" width="100%" alt="dsh-source-cnki: एक निर्यात किया गया RIS रिकॉर्ड संरचनात्मक रूप से सत्यापित — journal फ़ील्ड हटा दिया गया था और रिकॉर्ड को पत्रिका का नाम गढ़ने के बजाय missing_journal के रूप में रिपोर्ट किया जाता है, साथ में स्थिर ids और निर्यात ही सत्य का स्रोत">
 </picture>
 
 # dsh-source-cnki
@@ -31,8 +31,8 @@ CNKI के पास इस उद्देश्य के लिए कोई
 - **`cnki_check`** — संरचनात्मक सत्यापन: शीर्षक/पत्रिका/वर्ष/लेखक अनुपस्थित, असंभाव्य वर्ष, विकृत DOI, ग़ैर-संख्यात्मक पृष्ठ, डुप्लिकेट, बिना वॉल्यूम या अंक वाली पत्रिका।
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-source-cnki-flow-v5-dark.svg">
-  <img src="docs/assets/dsh-source-cnki-flow-v5-light.svg" width="100%" alt="dsh-source-cnki संरचना: RIS या लेबल किया गया निर्यात स्थिर ids वाले रिकॉर्ड में पार्स होता है, GB/T 7714-2015 या APA 7 उद्धरणों में फ़ॉर्मैट होता है, और संरचनात्मक रूप से सत्यापित होता है — अनुपस्थित फ़ील्ड रिपोर्ट होते हैं, कभी गढ़े नहीं जाते, और कोई नेटवर्क उपयोग नहीं होता">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-source-cnki/main/docs/assets/dsh-source-cnki-flow-v5-dark.svg">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-source-cnki/main/docs/assets/dsh-source-cnki-flow-v5-light.svg" width="100%" alt="dsh-source-cnki संरचना: RIS या लेबल किया गया निर्यात स्थिर ids वाले रिकॉर्ड में पार्स होता है, GB/T 7714-2015 या APA 7 उद्धरणों में फ़ॉर्मैट होता है, और संरचनात्मक रूप से सत्यापित होता है — अनुपस्थित फ़ील्ड रिपोर्ट होते हैं, कभी गढ़े नहीं जाते, और कोई नेटवर्क उपयोग नहीं होता">
 </picture>
 
 *संरचना: पार्स → फ़ॉर्मैट → सत्यापन; `records[]` और `citations[]` दो आउटपुट हैं, `validateRecords` संरचनात्मक समस्याएँ रिपोर्ट करता है, और फ़ील्ड अनुपस्थित होने पर कुछ भी नहीं गढ़ा जाता। डायग्राम के अंदर टोकन लेबल असली फ़ंक्शन और फ़ील्ड नाम हैं, इसलिए एक ही चित्र पाँचों भाषाओं के लिए काम आता है।*
@@ -106,7 +106,7 @@ dsh --profile <name> --dump-config | grep dsh-source-cnki
 
 ## मूल्यांकन
 
-![dsh-source-cnki टेस्ट सुइट: आयात, GB/T 7714 और APA 7 फ़ॉर्मैटिंग, और संरचनात्मक सत्यापन पर असली TAP रन — कोई नेटवर्क नहीं और CNKI तक कोई पहुँच नहीं](docs/assets/dsh-source-cnki-demo.gif)
+![dsh-source-cnki टेस्ट सुइट: आयात, GB/T 7714 और APA 7 फ़ॉर्मैटिंग, और संरचनात्मक सत्यापन पर असली TAP रन — कोई नेटवर्क नहीं और CNKI तक कोई पहुँच नहीं](https://raw.githubusercontent.com/PerryLink/dsh-source-cnki/main/docs/assets/dsh-source-cnki-demo.gif)
 
 *एनिमेटेड: आयात → GB/T 7714 / APA 7 → सत्यापन सुइट का असली `pnpm test --reporter=tap-flat` रन (कोई नेटवर्क नहीं, CNKI तक कोई पहुँच नहीं; 2026-11-21 को फिर से चलाया गया)। हर `ok` पंक्ति सुइट का एक टेस्ट है; समय इसी रन के हैं।*
 

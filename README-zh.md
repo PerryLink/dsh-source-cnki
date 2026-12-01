@@ -1,8 +1,8 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-source-cnki-hero-zh-dark.webp">
-  <img src="docs/assets/dsh-source-cnki-hero-zh-light.webp" width="100%" alt="dsh-source-cnki 配图：一条导出的 RIS 记录做结构校验 —— journal 字段被移除后如实报为 missing_journal，而不是编造刊名；右侧是稳定记录 id，导出文件本身即真值">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-source-cnki/main/docs/assets/dsh-source-cnki-hero-zh-dark.webp">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-source-cnki/main/docs/assets/dsh-source-cnki-hero-zh-light.webp" width="100%" alt="dsh-source-cnki 配图：一条导出的 RIS 记录做结构校验 —— journal 字段被移除后如实报为 missing_journal，而不是编造刊名；右侧是稳定记录 id，导出文件本身即真值">
 </picture>
 
 # dsh-source-cnki
@@ -31,8 +31,8 @@ CNKI 没有面向此用途的公开 API。因此本插件**不会**登录、抓�
 - **`cnki_check`** — 结构校验：缺少标题/期刊/年份/作者、年份不合理、DOI 格式错误、页码非数字、重复记录，以及有期刊但没有卷或期。
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-source-cnki-flow-v5-dark.svg">
-  <img src="docs/assets/dsh-source-cnki-flow-v5-light.svg" width="100%" alt="dsh-source-cnki 结构图：RIS 或带标签导出被解析成带稳定 id 的记录，按 GB/T 7714-2015 或 APA 7 排版，并做结构校验 —— 缺字段只报告、不臆造，全程不联网">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-source-cnki/main/docs/assets/dsh-source-cnki-flow-v5-dark.svg">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-source-cnki/main/docs/assets/dsh-source-cnki-flow-v5-light.svg" width="100%" alt="dsh-source-cnki 结构图：RIS 或带标签导出被解析成带稳定 id 的记录，按 GB/T 7714-2015 或 APA 7 排版，并做结构校验 —— 缺字段只报告、不臆造，全程不联网">
 </picture>
 
 *结构：解析 → 排版 → 校验；`records[]` 与 `citations[]` 是两条输出，`validateRecords` 报告结构问题，字段缺失时绝不编造。图内只有真实的函数名与字段名，五语共用同一张结构图。*
@@ -106,7 +106,7 @@ dsh --profile <name> --dump-config | grep dsh-source-cnki
 
 ## 评测
 
-![dsh-source-cnki 测试套件：导入、GB/T 7714 与 APA 7 排版、结构校验的真实 TAP 运行 —— 不联网、不访问 CNKI](docs/assets/dsh-source-cnki-demo.gif)
+![dsh-source-cnki 测试套件：导入、GB/T 7714 与 APA 7 排版、结构校验的真实 TAP 运行 —— 不联网、不访问 CNKI](https://raw.githubusercontent.com/PerryLink/dsh-source-cnki/main/docs/assets/dsh-source-cnki-demo.gif)
 
 *动图是 `pnpm test --reporter=tap-flat` 的真实运行（导入 → GB/T 7714 / APA 7 → 校验；不联网、不访问 CNKI；2026-11-21 复跑）。每个 `ok` 行是套件里的一条测试，耗时来自本次运行。*
 
