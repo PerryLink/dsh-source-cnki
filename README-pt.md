@@ -6,6 +6,8 @@
 
 # dsh-source-cnki
 
+Versão atual `0.1.11`.
+
 **Registros de literatura chinesa: importe sua exportação, cite em GB/T 7714, verifique os metadados — sem fazer scraping do CNKI.**
 
 *Sem login, sem scraping, sem API do CNKI (não há nenhuma pública para este uso). O plugin lê exportações RIS/estilo EndNote ou texto rotulado, atribui ids de registro estáveis, formata GB/T 7714-2015 (顺序编码制) ou APA 7, e executa validação estrutural.*
