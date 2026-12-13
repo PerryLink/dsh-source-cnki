@@ -1,0 +1,54 @@
+{
+  "schema": "dsh-capture/v1",
+  "repository": "dsh-source-cnki",
+  "storyboard": [
+    "$ pnpm test",
+    "$ pnpm run check"
+  ],
+  "commands": [
+    "pnpm test",
+    "pnpm run check"
+  ],
+  "size": {
+    "hero": "1280x720",
+    "gif": "960x540",
+    "gifSeconds": 4
+  },
+  "illustrative": true,
+  "illustrativeNote": "Images under docs/assets labelled illustrative are mockups rendered from real command output. The hero image is now a REAL tool-result-card screenshot captured by the toolview pipeline (00-live/fleet-2026-12-13/assets/toolview-capture/README.md): a fixture session built from the tool's real output, rendered by the live DSH dsh-v0.3.0-rc.1 Web UI and captured with Playwright.",
+  "realCaptures": [
+    {
+      "path": "docs/assets/dsh-source-cnki-tool-card-2026-12-13.png",
+      "kind": "tool-result-card",
+      "real": true,
+      "illustrative": false,
+      "input_constructed": true,
+      "dsh_version": "dsh-v0.3.0-rc.1",
+      "captured_at": "2026-12-13T14:19:24.684Z",
+      "viewport": "1440x900",
+      "browser": "Chromium headless 149.0.7827.55 via Playwright 1.61.1 (--no-sandbox)",
+      "session_id": "toolview-source-cnki-20261213",
+      "session_fixture": "00-live/fleet-2026-12-13/assets/toolview-capture/fixtures-aa/toolview-source-cnki-20261213/session.v4.jsonl",
+      "tool": "cnki_cite",
+      "spec_fixture": "00-live/fleet-2026-12-13/assets/toolview-capture/fixtures-aa/spec-dsh-source-cnki.json",
+      "session_builder": "make-session.mjs (validate via shipped v4 reader restoreReleasedV4Artifact, then write session.v4.jsonl under an isolated DSH_HOME)",
+      "generation_command": "DSH_HOME=<isolated> dsh web --no-open --port <p>  # then node fixtures-aa/scripts/capture-real.mjs <token-url-file> toolview-source-cnki-20261213 cnki_cite docs/assets/dsh-source-cnki-tool-card-2026-12-13.png capture-facts.json",
+      "pipeline_doc": "00-live/fleet-2026-12-13/assets/toolview-capture/README.md",
+      "input_construction": "input_constructed: true. This repo ships no samples, so the three-record RIS export is the smallest legal input built from the tool parameter schema and the README formats table (two Chinese records + one English record; one record intentionally omits the journal field so the real structural validation reports missing_journal). The output is the tools' genuine output.render() text; no result text is hand-written.",
+      "selectors": {
+        "tool_card": "[data-tool=\"cnki_cite\"]",
+        "card_state_ok": "[data-tool=\"cnki_cite\"][data-state=\"ok\"]",
+        "expand_turn_process": "button[data-turn-process]",
+        "expand_tool_group": "button[data-process-activity]",
+        "expand_card": "[data-tool=\"cnki_cite\"] [data-disclosure-row]"
+      },
+      "image_sha256": "a5e4a1b20780294d11c4b61d1e8af07f8d4715206ce4e877e383e79a26825393",
+      "image_bytes": 130239,
+      "session_fixture_sha256": "61e4d94567bd3b16698255b72ed468da7c84ef684efe24590290ae023b622546",
+      "spec_sha256": "3640d3ade3d2d40c4f3c9ac22c81baa53b7a1fd177e8458c71981a24771c8f0f",
+      "alt": "dsh-source-cnki real tool-result card: the cnki_cite call expanded in the DeepSeek Harness Web UI, showing its input arguments and the tool's genuine the structural validation result (3 records, 1 missing the journal field, reported as missing_journal instead of inventing a name) and the three GB/T 7714-2015 \u987a\u5e8f\u7f16\u7801\u5236 references (Chinese and Western author rules)",
+      "caption": "Real screenshot (2026-12-13, DSH <code>dsh-v0.3.0-rc.1</code>): the Web UI rendering of the <code>cnki_cite</code> tool result \u2014 the input is three RIS export records constructed from the tool schema and the README format table (two Chinese, one English; one deliberately omits the journal field) and the output is the tool's genuine the structural validation result (3 records, 1 missing the journal field, reported as missing_journal instead of inventing a name) and the three GB/T 7714-2015 \u987a\u5e8f\u7f16\u7801\u5236 references (Chinese and Western author rules). The session is a fixture built from the real tool output and loaded by the host, not a mockup."
+    }
+  ],
+  "heroRealCapture": "docs/assets/dsh-source-cnki-tool-card-2026-12-13.png"
+}

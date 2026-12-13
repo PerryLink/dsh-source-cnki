@@ -1,9 +1,8 @@
 <div align="center">
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-source-cnki/main/docs/assets/dsh-source-cnki-hero-zh-dark.webp">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-source-cnki/main/docs/assets/dsh-source-cnki-hero-zh-light.webp" width="100%" alt="dsh-source-cnki 配图：一条导出的 RIS 记录做结构校验 —— journal 字段被移除后如实报为 missing_journal，而不是编造刊名；右侧是稳定记录 id，导出文件本身即真值">
-</picture>
+<img src="https://raw.githubusercontent.com/PerryLink/dsh-source-cnki/main/docs/assets/dsh-source-cnki-tool-card-2026-12-13.png" width="100%" alt="dsh-source-cnki 真实工具结果卡片：DeepSeek Harness Web UI 中 cnki_cite 工具调用展开后的输入参数与工具真实返回的结构校验结果（3 条记录、1 条缺期刊，按实报 missing_journal 而不编造刊名）与 GB/T 7714-2015 顺序编码制的三条参考文献（含中英文姓名规则）">
+
+<sub>真实截图（2026-12-13，DSH <code>dsh-v0.3.0-rc.1</code>）：Web UI 对 <code>cnki_cite</code> 工具结果的真实渲染——输入为按工具 schema 与 README 格式表构造的三条 RIS 导出记录（两条中文、一条英文；其中一条故意缺期刊字段），输出是工具真实返回的结构校验结果（3 条记录、1 条缺期刊，按实报 missing_journal 而不编造刊名）与 GB/T 7714-2015 顺序编码制的三条参考文献（含中英文姓名规则）。会话由真实工具输出构造成 fixture 再交给宿主读取并渲染，非示意图。</sub>
 
 # dsh-source-cnki
 
@@ -36,6 +35,8 @@ CNKI 没有面向此用途的公开 API。因此本插件**不会**登录、抓�
 </picture>
 
 *结构：解析 → 排版 → 校验；`records[]` 与 `citations[]` 是两条输出，`validateRecords` 报告结构问题，字段缺失时绝不编造。图内只有真实的函数名与字段名，五语共用同一张结构图。*
+
+README 的 hero 已换成**真实工具结果截图** `docs/assets/dsh-source-cnki-tool-card-2026-12-13.png`：`cnki_cite` 在按工具 schema 与 README 格式表构造的三条 RIS 导出记录（两条中文、一条英文；其中一条故意缺期刊字段）上真实运行（本地执行 `tool.execute()` + `tool.output.render()`；输入是按工具 schema 构造的最小合法输入（`input_constructed: true`），构造说明记在同目录 `capture.json`），其输出经 `make-session.mjs` 构造成宿主校验通过的 v4 会话 fixture，再由隔离 `DSH_HOME` 中的 DSH dsh-v0.3.0-rc.1 Web UI 渲染并用 Playwright 截图（2026-12-13；采集管线见 [`00-live/fleet-2026-12-13/assets/toolview-capture/README.md`](https://github.com/PerryLink/deepseek-community-hub/blob/main/00-live/fleet-2026-12-13/assets/toolview-capture/README.md)）。程序生成的旧 hero、流程图与演示图保留在 `docs/assets/` 供外链使用，均为示意图。
 
 ## 它不做什么
 

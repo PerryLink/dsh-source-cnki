@@ -1,9 +1,8 @@
 <div align="center">
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-source-cnki/main/docs/assets/dsh-source-cnki-hero-en-dark.webp">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-source-cnki/main/docs/assets/dsh-source-cnki-hero-en-light.webp" width="100%" alt="dsh-source-cnki: एक निर्यात किया गया RIS रिकॉर्ड संरचनात्मक रूप से सत्यापित — journal फ़ील्ड हटा दिया गया था और रिकॉर्ड को पत्रिका का नाम गढ़ने के बजाय missing_journal के रूप में रिपोर्ट किया जाता है, साथ में स्थिर ids और निर्यात ही सत्य का स्रोत">
-</picture>
+<img src="https://raw.githubusercontent.com/PerryLink/dsh-source-cnki/main/docs/assets/dsh-source-cnki-tool-card-2026-12-13.png" width="100%" alt="dsh-source-cnki का वास्तविक टूल-परिणाम कार्ड: DeepSeek Harness Web UI में cnki_cite कॉल खुला हुआ, उसके इनपुट आर्ग्युमेंट और संरचनात्मक सत्यापन परिणाम (3 रिकॉर्ड, 1 में जर्नल फ़ील्ड अनुपस्थित — नाम गढ़ने के बजाय missing_journal दर्ज) और GB/T 7714-2015 顺序编码制 की तीन संदर्भ प्रविष्टियाँ (चीनी व पश्चिमी लेखक नियम)">
+
+<sub>वास्तविक स्क्रीनशॉट (2026-12-13, DSH <code>dsh-v0.3.0-rc.1</code>): <code>cnki_cite</code> टूल-परिणाम का Web UI रेंडर — इनपुट टूल schema और README फ़ॉर्मैट तालिका से बनाए गए तीन RIS निर्यात रिकॉर्ड (दो चीनी, एक अंग्रेज़ी; एक में जान-बूझकर जर्नल फ़ील्ड छोड़ा गया है) है और आउटपुट संरचनात्मक सत्यापन परिणाम (3 रिकॉर्ड, 1 में जर्नल फ़ील्ड अनुपस्थित — नाम गढ़ने के बजाय missing_journal दर्ज) और GB/T 7714-2015 顺序编码制 की तीन संदर्भ प्रविष्टियाँ (चीनी व पश्चिमी लेखक नियम)। सत्र वास्तविक टूल-आउटपुट से बनाए fixture से लोड हुआ, कोई mockup नहीं।</sub>
 
 # dsh-source-cnki
 
@@ -36,6 +35,8 @@ CNKI के पास इस उद्देश्य के लिए कोई
 </picture>
 
 *संरचना: पार्स → फ़ॉर्मैट → सत्यापन; `records[]` और `citations[]` दो आउटपुट हैं, `validateRecords` संरचनात्मक समस्याएँ रिपोर्ट करता है, और फ़ील्ड अनुपस्थित होने पर कुछ भी नहीं गढ़ा जाता। डायग्राम के अंदर टोकन लेबल असली फ़ंक्शन और फ़ील्ड नाम हैं, इसलिए एक ही चित्र पाँचों भाषाओं के लिए काम आता है।*
+
+README का hero अब **वास्तविक टूल-परिणाम स्क्रीनशॉट** है, `docs/assets/dsh-source-cnki-tool-card-2026-12-13.png`: `cnki_cite` टूल schema और README फ़ॉर्मैट तालिका से बनाए गए तीन RIS निर्यात रिकॉर्ड (दो चीनी, एक अंग्रेज़ी; एक में जान-बूझकर जर्नल फ़ील्ड छोड़ा गया है) पर वास्तव में चलाया गया (स्थानीय रूप से `tool.execute()` + `tool.output.render()`; इनपुट और provider उत्तर रिपॉज़िटरी के टेस्ट fixtures या बंडल संसाधनों से हैं, और इनपुट निर्माण पास के `capture.json` में दर्ज है); इसका आउटपुट `make-session.mjs` से होस्ट द्वारा सत्यापित v4 सत्र fixture बनाया गया, अलग `DSH_HOME` में DSH dsh-v0.3.0-rc.1 Web UI ने उसे रेंडर किया और Playwright से स्क्रीनशॉट लिया गया (2026-12-13; कैप्चर पाइपलाइन: [`00-live/fleet-2026-12-13/assets/toolview-capture/README.md`](https://github.com/PerryLink/deepseek-community-hub/blob/main/00-live/fleet-2026-12-13/assets/toolview-capture/README.md))। पुराने प्रोग्रामेटिक hero, फ़्लो डायग्राम और डेमो चित्र बाहरी लिंक के लिए `docs/assets/` में बने रहते हैं और इलस्ट्रेटिव mockups ही हैं।
 
 ## यह क्या नहीं करता
 

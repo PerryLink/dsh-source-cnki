@@ -1,13 +1,12 @@
 <div align="center">
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-source-cnki/main/docs/assets/dsh-source-cnki-hero-en-dark.webp">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-source-cnki/main/docs/assets/dsh-source-cnki-hero-en-light.webp" width="100%" alt="dsh-source-cnki: an exported RIS record validated structurally — the journal field was removed and the record is reported as missing_journal instead of inventing a journal name, with stable ids and the export left as the ground truth">
-</picture>
+<img src="https://raw.githubusercontent.com/PerryLink/dsh-source-cnki/main/docs/assets/dsh-source-cnki-tool-card-2026-12-13.png" width="100%" alt="dsh-source-cnki real tool-result card: the cnki_cite call expanded in the DeepSeek Harness Web UI, showing its input arguments and the tool's genuine structural validation result (3 records, 1 missing the journal field, reported as missing_journal instead of inventing a name) and the three GB/T 7714-2015 顺序编码制 references (Chinese and Western author rules)">
+
+<sub>Real screenshot (2026-12-13, DSH <code>dsh-v0.3.0-rc.1</code>): the Web UI rendering of the <code>cnki_cite</code> tool result — the input is three RIS export records constructed from the tool schema and the README format table (two Chinese, one English; one deliberately omits the journal field) and the output is the tool's genuine structural validation result (3 records, 1 missing the journal field, reported as missing_journal instead of inventing a name) and the three GB/T 7714-2015 顺序编码制 references (Chinese and Western author rules). The session is a fixture built from the real tool output and loaded by the host, not a mockup.</sub>
 
 # dsh-source-cnki
 
-当前版本 `0.1.9`。
+当前版本 `0.1.11`。
 
 **Chinese-literature records: import your export, cite it in GB/T 7714, check the metadata — without scraping CNKI.**
 
@@ -38,6 +37,8 @@ CNKI has no public API for this purpose. This plugin therefore **does not** log 
 </picture>
 
 *Structure: parse → format → validate; `records[]` and `citations[]` are the two outputs, `validateRecords` reports structural issues, and nothing is invented when a field is absent. The token labels inside the diagram are the real function and field names, so the same picture serves all five languages.*
+
+The README hero is now a **real tool-result-card screenshot**, `docs/assets/dsh-source-cnki-tool-card-2026-12-13.png`: `cnki_cite` was run for real on three RIS export records constructed from the tool schema and the README format table (two Chinese, one English; one deliberately omits the journal field) (locally executing `tool.execute()` + `tool.output.render()`; the input is the smallest legal input constructed from the tool schema (flagged `input_constructed: true`) and its construction is recorded in the neighbouring `capture.json`); its output was turned by `make-session.mjs` into a host-validated v4 session fixture, rendered by the DSH dsh-v0.3.0-rc.1 Web UI in an isolated `DSH_HOME`, and captured with Playwright (2026-12-13; capture pipeline: [`00-live/fleet-2026-12-13/assets/toolview-capture/README.md`](https://github.com/PerryLink/deepseek-community-hub/blob/main/00-live/fleet-2026-12-13/assets/toolview-capture/README.md)). The generated older hero, flow and demo images stay in `docs/assets/` for external links and remain illustrative mockups.
 
 ## What it does not do
 
