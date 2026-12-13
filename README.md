@@ -7,7 +7,7 @@
 
 # dsh-source-cnki
 
-当前版本 `0.1.8`。
+当前版本 `0.1.9`。
 
 **Chinese-literature records: import your export, cite it in GB/T 7714, check the metadata — without scraping CNKI.**
 
@@ -109,6 +109,8 @@ dsh --profile <name> --dump-config | grep dsh-source-cnki
 ## Evaluation
 
 ![dsh-source-cnki test suite: the real TAP run over import, GB/T 7714 and APA 7 formatting, and structural validation — no network and no CNKI access](https://raw.githubusercontent.com/PerryLink/dsh-source-cnki/main/docs/assets/dsh-source-cnki-demo.gif)
+
+*Illustrative mockup — frames rendered from the real command output; not a screenshot.*
 
 *Animated: the real `pnpm test --reporter=tap-flat` run of the import → GB/T 7714 / APA 7 → validation suite (no network, no CNKI access; re-run 2026-11-21). Each `ok` line is one test from the suite; the timings are from this run.*
 

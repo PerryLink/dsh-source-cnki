@@ -108,7 +108,7 @@ dsh --profile <name> --dump-config | grep dsh-source-cnki
 
 ![dsh-source-cnki suite de pruebas: la ejecución TAP real sobre importación, formato GB/T 7714 y APA 7, y validación estructural — sin red y sin acceso a CNKI](https://raw.githubusercontent.com/PerryLink/dsh-source-cnki/main/docs/assets/dsh-source-cnki-demo.gif)
 
-*Animado: la ejecución real de `pnpm test --reporter=tap-flat` de la suite importación → GB/T 7714 / APA 7 → validación (sin red, sin acceso a CNKI; reejecutada el 2026-11-21). Cada línea `ok` es una prueba de la suite; los tiempos son de esta ejecución.*
+*Animado: la mockup ilustrativo (salida real renderizada) de `pnpm test --reporter=tap-flat` de la suite importación → GB/T 7714 / APA 7 → validación (sin red, sin acceso a CNKI; reejecutada el 2026-11-21). Cada línea `ok` es una prueba de la suite; los tiempos son de esta ejecución.*
 
 **24 pruebas**: análisis RIS y de texto etiquetado (registros chinos e ingleses, exportaciones CRLF/BOM, ids basados en DOI, detección de idioma), detección automática y rechazo de vacío/no reconocido, cita de revista GB/T con páginas con guion, reglas de ≤3 vs >3 autores (等 / et al), marcador de revista ausente, marcador de tesis, numeración secuencial, autor/año/revista/volumen/DOI de APA, códigos de validación (título/revista ausentes, año implausible incluido futuro lejano, DOI mal formado, páginas impares, duplicados), runtime (registro REP válido, cite/check, rechazo de travesía/enlace simbólico/DOCX/tamaño excesivo, registros mal formados y texto `null` rechazados), esquemas de herramientas, import→cite→check de extremo a extremo, ramas de fallo, contrato del plugin, contrato del paquete.
 
