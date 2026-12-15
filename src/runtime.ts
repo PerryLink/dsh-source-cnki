@@ -123,7 +123,7 @@ export class SourceRuntime {
   }
 
   /** Resolve a file inside the workspace. */
-  async resolveFile(input: string): Promise<{ absolute: string; id: string }> {
+  async resolveFile(input: string): Promise<{ absolute: string; id: string; size: number }> {
     if (typeof input !== 'string' || input.trim() === '') throw new SourceError('INVALID_INPUT', 'path must be a non-empty string')
     let realRoot: string
     try {
@@ -140,8 +140,9 @@ export class SourceRuntime {
       throw new SourceError('NOT_FOUND', `file not found: ${input}`)
     }
     if (!isInside(realRoot, real)) throw new SourceError('PATH_ESCAPE', 'path escapes the workspace root through a symlink')
-    if (!(await stat(real)).isFile()) throw new SourceError('NOT_A_FILE', `not a regular file: ${input}`)
-    return { absolute: real, id: path.relative(realRoot, real).split(path.sep).join('/') }
+    const info = await stat(real)
+    if (!info.isFile()) throw new SourceError('NOT_A_FILE', `not a regular file: ${input}`)
+    return { absolute: real, id: path.relative(realRoot, real).split(path.sep).join('/'), size: info.size }
   }
 
   /**
@@ -165,6 +166,9 @@ export class SourceRuntime {
     } else {
       const file = await this.resolveFile(request.path!)
       if (/\.(docx?|pdf)$/iu.test(file.id)) throw new SourceError('UNSUPPORTED_FILE', 'docx/pdf is not parsed here; export RIS or labeled text (.txt/.ris/.md)')
+      if (file.size > this.config.maxChars * 4) {
+        throw new SourceError('TOO_LARGE', `export is ${file.size} bytes, the cap is ${this.config.maxChars * 4}`)
+      }
       text = await readFile(file.absolute, 'utf8')
       if (text.length > this.config.maxChars) throw new SourceError('TOO_LARGE', `export is ${text.length} characters, the cap is ${this.config.maxChars}`)
       sourceRef = { kind: 'file', id: file.id, retrievedAt: this.iso() }
@@ -201,14 +205,18 @@ export class SourceRuntime {
     const port = this.port()
     try {
       const captured = await port.capture({ bytes: text, mediaType: 'text/plain', sourceRef, capturedAt: this.iso() })
+      // Timestamps come from the immutable snapshot: re-importing the same
+      // export must dedupe instead of conflicting on a fresh retrievedAt.
+      const retrievedAt = captured.snapshot.capturedAt
+      const evidenceSourceRef = { ...sourceRef, retrievedAt }
       const evidence = (
         await port.addEvidence({
           evidenceId: stableId('ev', ['source-cnki', id, captured.snapshot.snapshotId]),
           title: `CNKI export (${records.length} records)`,
-          sourceRef,
+          sourceRef: evidenceSourceRef,
           snapshotIds: [captured.snapshot.snapshotId],
           anchors: [{ snapshotId: captured.snapshot.snapshotId, kind: 'record', value: 'field:recordId' }],
-          provenance: { plugin: 'dsh-source-cnki', version: VERSION, method: 'export-import', retrievedAt: this.iso() },
+          provenance: { plugin: 'dsh-source-cnki', version: VERSION, method: 'export-import', retrievedAt },
           checks,
           notes: validation.ok ? 'structural validation passed' : 'structural validation found errors',
         })

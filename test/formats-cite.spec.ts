@@ -65,7 +65,7 @@ describe('import', () => {
     expect(records[0]!.pages).toBe('15-20')
     expect(records[0]!.language).toBe('zh')
     expect(records[1]!.language).toBe('en')
-    expect(records[0]!.recordId).toMatch(/^cnki-[0-9a-f]{8}$/u)
+    expect(records[0]!.recordId).toMatch(/^cnki-[0-9a-f]{16}$/u)
   })
 
   it('parses labeled text records', () => {
@@ -73,6 +73,25 @@ describe('import', () => {
     expect(records).toHaveLength(2)
     expect(records[0]!.journal).toBe('情报学报')
     expect(records[1]!.volume).toBe('38')
+  })
+
+  it('uses the title, journal and abstract together for the language hint', () => {
+    const records = parseRis('TY  - JOUR\nTI  - An English title\nJO  - 中国科学\nER  -\n')
+    expect(records[0]?.language).toBe('zh')
+  })
+
+  it('keeps the final RIS record when the trailing ER tag is missing', () => {
+    const truncated = `TY  - JOUR
+TI  - 第一条
+AU  - 张三
+ER  -
+TY  - JOUR
+TI  - 最后一条（缺少 ER）
+AU  - 李四
+`
+    const records = parseRis(truncated)
+    expect(records).toHaveLength(2)
+    expect(records[1]!.title).toBe('最后一条（缺少 ER）')
   })
 
   it('auto-detects and rejects empty or unrecognized exports', () => {

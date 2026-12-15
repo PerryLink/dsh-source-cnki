@@ -62,6 +62,17 @@ describe('runtime', () => {
     expect(validateRep(record).ok, JSON.stringify(validateRep(record).issues)).toBe(true)
   })
 
+  it('re-imports the same export at a later time without an evidence conflict', async () => {
+    const first = await runtime().import({ path: 'export.ris' })
+    const later = new SourceRuntime({
+      config: resolveConfig({ workspaceRoot: workspace, root: store }),
+      now: () => new Date(AT.getTime() + 3_600_000),
+    })
+    const second = await later.import({ path: 'export.ris' })
+    expect(second.evidenceId).toBe(first.evidenceId)
+    expect(second.validation.ok).toBe(true)
+  })
+
   it('cites and validates imported records', async () => {
     const { records } = await runtime().import({ path: 'export.ris', persist: false })
     const citations = runtime().cite(records, { style: 'gbt7714-numeric' })
@@ -75,6 +86,8 @@ describe('runtime', () => {
     await expect(runtime().import({ path: 'export.docx' })).rejects.toMatchObject({ code: 'UNSUPPORTED_FILE' })
     const tiny = new SourceRuntime({ config: resolveConfig({ workspaceRoot: workspace, root: store, maxChars: 10 }), now: () => AT })
     await expect(tiny.import({ text: RIS })).rejects.toMatchObject({ code: 'TOO_LARGE' })
+    await writeFile(path.join(workspace, 'large.ris'), 'x'.repeat(100), 'utf8')
+    await expect(tiny.import({ path: 'large.ris' })).rejects.toMatchObject({ code: 'TOO_LARGE' })
     await expect(runtime().import({ text: '   ' })).rejects.toBeInstanceOf(Error)
   })
 

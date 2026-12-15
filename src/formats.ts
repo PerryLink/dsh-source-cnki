@@ -10,6 +10,8 @@
  * @module dsh-source-cnki/formats
  */
 
+import { createHash } from 'node:crypto'
+
 /** One bibliographic record. */
 export interface BibRecord {
   readonly recordId: string
@@ -45,12 +47,8 @@ export class ImportError extends Error {
 /** Stable record id from a DOI, or from title+year. */
 export function recordIdOf(input: { doi?: string; title: string; year?: number }): string {
   const base = input.doi !== undefined ? `doi:${input.doi.toLowerCase()}` : `t:${input.title.toLowerCase()}:${input.year ?? ''}`
-  let hash = 2166136261
-  for (const character of base) {
-    hash ^= character.codePointAt(0)!
-    hash = Math.imul(hash, 16777619)
-  }
-  return `cnki-${(hash >>> 0).toString(16).padStart(8, '0')}`
+  const hash = createHash('sha256').update(base, 'utf8').digest('hex').slice(0, 16)
+  return `cnki-${hash}`
 }
 
 /** Chinese text detection. */
@@ -120,12 +118,13 @@ function toRecord(fields: Map<string, string[]>): BibRecord | undefined {
   const doiRaw = (fields.get('doi') ?? [])[0]?.trim()
   const keywords = (fields.get('keywords') ?? []).flatMap(value => value.split(/\s*[;；,，]\s*/u)).filter(Boolean)
   const abstract = (fields.get('abstract') ?? []).join(' ').trim()
+  const journal = (fields.get('journal') ?? []).join(' ').trim()
   return {
     recordId: recordIdOf({ title, ...(yearMatch === null ? {} : { year: Number(yearMatch[0]) }), ...(doiRaw === undefined || doiRaw === '' ? {} : { doi: doiRaw }) }),
     type: typeOf(typeRaw),
     title,
     authors: rawAuthors.flatMap(authorsOf),
-    ...((fields.get('journal') ?? []).join(' ').trim() === '' ? {} : { journal: (fields.get('journal') ?? []).join(' ').trim() }),
+    ...(journal === '' ? {} : { journal }),
     ...(yearMatch === null ? {} : { year: Number(yearMatch[0]) }),
     ...((fields.get('volume') ?? []).join('') === '' ? {} : { volume: (fields.get('volume') ?? []).join('') }),
     ...((fields.get('issue') ?? []).join('') === '' ? {} : { issue: (fields.get('issue') ?? []).join('') }),
@@ -133,7 +132,7 @@ function toRecord(fields: Map<string, string[]>): BibRecord | undefined {
     ...(doiRaw === undefined || doiRaw === '' ? {} : { doi: doiRaw }),
     ...(keywords.length === 0 ? {} : { keywords }),
     ...(abstract === '' ? {} : { abstract }),
-    language: languageOf(title),
+    language: languageOf(`${title} ${journal} ${abstract}`),
   }
 }
 
@@ -183,6 +182,10 @@ export function parseRis(text: string): BibRecord[] {
     const list = fields.get(key) ?? []
     list.push(value)
     fields.set(key, list)
+  }
+  if (inRecord && fields.size > 0) {
+    const record = toRecord(fields)
+    if (record !== undefined) records.push(record)
   }
   return records
 }
