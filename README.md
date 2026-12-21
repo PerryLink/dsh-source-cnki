@@ -6,7 +6,7 @@
 
 # dsh-source-cnki
 
-Current version `0.1.14`.
+Current version `0.1.15`.
 
 **Chinese-literature records: import your export, cite it in GB/T 7714, check the metadata — without scraping CNKI.**
 
