@@ -4,7 +4,7 @@
 # profile load loudly. Local export parsing only: no login, no scraping, no CNKI
 # API (none is public for this purpose).
 - insert:
-    - id: dsh-source-cnki
+    - id: perrylink-source-cnki
       name: dsh-source-cnki
       config:
         enabled: true
