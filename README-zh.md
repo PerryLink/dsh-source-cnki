@@ -6,7 +6,7 @@
 
 # dsh-source-cnki
 
-当前版本 `0.1.15`。
+当前版本 `0.1.16`。
 
 **中文文献记录：导入你自己的导出文件、按 GB/T 7714 引用、检查元数据 —— 全程不抓取 CNKI。**
 
@@ -81,11 +81,11 @@ README 的 hero 已换成**真实工具结果截图** `docs/assets/dsh-source-cn
 |---|---|
 | DeepSeek Harness | `dsh-v0.3.0-rc.4`（最近核验 2026-12-18）；`engines.dsh`：`>=0.2.1-0 <0.4.0-0 \|\| >=0.2.2-0 <0.4.0-0 \|\| >=0.2.3-0 <0.4.0-0`；DSH peer 包范围见 `package.json`。 |
 | Node | `^22.19.0 \|\| >=24.9.0`（实测 `24.22.1`），仅 ESM |
-| Peer 依赖 | `@perrylink/dsh-research-core ^0.1.0`、`@deepseek-ai/cordis ^4.0.5-alpha.1 || ~4.2.0-alpha.3`、`@deepseek-ai/dsh-tools`、`@deepseek-ai/schemastery ^3.18.5-alpha.1 || ~3.20.0-alpha.3` |
+| Peer 依赖 | `dsh-research-core ^0.1.0`、`@deepseek-ai/cordis ^4.0.5-alpha.1 || ~4.2.0-alpha.3`、`@deepseek-ai/dsh-tools`、`@deepseek-ai/schemastery ^3.18.5-alpha.1 || ~3.20.0-alpha.3` |
 | 运行时依赖 | **零** |
 
 ```sh
-dsh plugin --profile <name> add @perrylink/dsh-research-core dsh-source-cnki
+dsh plugin --profile <name> add dsh-research-core dsh-source-cnki
 dsh --profile <name> --dump-config | grep dsh-source-cnki
 ```
 

@@ -18,7 +18,7 @@ import {
   type Evidence,
   type ResearchRecord,
   type Snapshot,
-} from '@perrylink/dsh-research-core'
+} from 'dsh-research-core'
 import type { ResolvedConfig } from './config.ts'
 import { formatBibliography, type CiteOptions } from './cite.ts'
 import { importRecords, ImportError, type BibRecord } from './formats.ts'
