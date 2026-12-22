@@ -1,6 +1,6 @@
 {
   "name": "dsh-source-cnki",
-  "version": "0.1.16",
+  "version": "0.1.17",
   "description": "Local Chinese-literature bibliography tooling for DeepSeek Harness: imports user-provided RIS, EndNote, and labeled text exports into stable records, formats GB/T 7714-2015 or APA 7 citations, validates metadata, and stores REP evidence.",
   "author": "PerryLink contributors",
   "repository": {

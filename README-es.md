@@ -6,7 +6,7 @@
 
 # dsh-source-cnki
 
-Versión actual `0.1.16`.
+Versión actual `0.1.17`.
 
 **Registros de literatura china: importa tu exportación, cítala en GB/T 7714, comprueba los metadatos — sin hacer scraping de CNKI.**
 
