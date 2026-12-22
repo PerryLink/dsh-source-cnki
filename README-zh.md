@@ -1,240 +1,114 @@
-<div align="center">
-
-<img src="https://raw.githubusercontent.com/PerryLink/dsh-source-cnki/main/docs/assets/dsh-source-cnki-tool-card-2026-12-13.png" width="100%" alt="dsh-source-cnki 真实工具结果卡片：DeepSeek Harness Web UI 中 cnki_cite 工具调用展开后的输入参数与工具真实返回的结构校验结果（3 条记录、1 条缺期刊，按实报 missing_journal 而不编造刊名）与 GB/T 7714-2015 顺序编码制的三条参考文献（含中英文姓名规则）">
-
-<sub>真实截图（2026-12-13，DSH <code>dsh-v0.3.0-rc.1</code>）：Web UI 对 <code>cnki_cite</code> 工具结果的真实渲染——输入为按工具 schema 与 README 格式表构造的三条 RIS 导出记录（两条中文、一条英文；其中一条故意缺期刊字段），输出是工具真实返回的结构校验结果（3 条记录、1 条缺期刊，按实报 missing_journal 而不编造刊名）与 GB/T 7714-2015 顺序编码制的三条参考文献（含中英文姓名规则）。会话由真实工具输出构造成 fixture 再交给宿主读取并渲染，非示意图。</sub>
-
 # dsh-source-cnki
 
-当前版本 `0.1.16`。
+[![License](https://img.shields.io/badge/license-Apache%202.0-blue.svg)](LICENSE) [![Node](https://img.shields.io/badge/node-%5E22.19.0%20%7C%7C%20%3E%3D24.9.0-brightgreen.svg)]() [![DSH plugin](https://img.shields.io/badge/dsh--plugin-✅-green)](https://github.com/topics/dsh-plugin)
 
-**中文文献记录：导入你自己的导出文件、按 GB/T 7714 引用、检查元数据 —— 全程不抓取 CNKI。**
+[English](README.md) | 简体中文
 
-*不登录、不抓取、不调用 CNKI API（该用途没有公开 API）。插件读取 RIS/EndNote 风格或带标签的文本导出，分配稳定的记录 id，按 GB/T 7714-2015（顺序编码制）或 APA 7 排版，并做结构校验。*
+**离线导入用户本地导出的知网（CNKI）题录，生成 GB/T 7714-2015 或 APA 7 参考文献格式并执行元数据质量核查。**
 
-[English](README.md) · [Español](README-es.md) · [Português](README-pt.md) · [हिन्दी](README-hi.md)
+![dsh-source-cnki 在 DeepSeek Harness Web UI 中的工具结果卡片](docs/assets/dsh-source-cnki-tool-card-2026-12-13.png)
 
-[![License](https://img.shields.io/badge/license-Apache%202.0-blue.svg)](LICENSE)
-[![Node](https://img.shields.io/badge/node-%5E22.19.0%20%7C%7C%20%3E%3D24.9.0-brightgreen.svg)]()
+<!-- automd:compat -->
+DSH `>=0.3.0-rc.4 <0.4.0-0` · Node `^22.19.0 || >=24.9.0` · Apache-2.0 · 零运行时依赖
+<!-- /automd:compat -->
 
-</div>
+<!-- automd:npm-downloads -->
+> npm 累计下载量：**3,694**（2026-11-08 至 2026-12-21，[官方 API 核验](https://api.npmjs.org/downloads/point/2026-11-08:2026-12-21/dsh-source-cnki)；npm 官方口径，含 CI/镜像/爬虫）
+<!-- /automd:npm-downloads -->
 
----
+## 简介
 
-## 范围说明（请先阅读）
+`dsh-source-cnki` 面向已在本地导出知网（CNKI）题录文件的科研工作流，支持解析 RIS/EndNote 格式以及中文标签文本（如 `题名：`、`作者：`、`来源：`）。插件为每条记录生成稳定的 `recordId` 并写入 REP 证据，提供 GB/T 7714-2015（顺序编码制/非编号）与 APA 7 格式化输出，并可检查缺失字段、异常年份、错误 DOI、非数字页码及重复题录。全程纯离线运行，无需登录知网，也不执行网页抓取。
 
-CNKI 没有面向此用途的公开 API。因此本插件**不会**登录、抓取或绕过任何访问控制。记录由你自行导出（RIS/EndNote 风格标签文本，或带 `题名：`/`作者：`/`来源：` 的标签文本），插件只在这份导出上工作。如果导出缺少某个字段，插件会明确说“缺失”，绝不会凭空编造期刊、年份、卷、页码或 DOI。
+## 快速上手
 
-## 它做什么
+安装插件及 `dsh-research-core`：
 
-- **`cnki_import`** — 解析 RIS/EndNote 风格和带标签的文本导出，分配稳定的 `recordId`（有 DOI 时基于 DOI，否则基于标题+年份），识别语言并校验结构。开启 `persist` 时，导出会成为 REP 证据。
-- **`cnki_cite`** — 支持 GB/T 7714-2015 顺序编码制（`[1] 作者. 题名[J]. 刊名, 年, 卷(期): 页码.`）、同样格式但不带编号，或 APA 7。作者规则：GB/T 在作者不超过 3 位时全部列出，否则列前 3 位 + `等`/`et al`；西文姓名转为 `SURNAME I`；APA 转为 `Surname, I.`。
-- **`cnki_check`** — 结构校验：缺少标题/期刊/年份/作者、年份不合理、DOI 格式错误、页码非数字、重复记录，以及有期刊但没有卷或期。
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-source-cnki/main/docs/assets/dsh-source-cnki-flow-v5-dark.svg">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-source-cnki/main/docs/assets/dsh-source-cnki-flow-v5-light.svg" width="100%" alt="dsh-source-cnki 结构图：RIS 或带标签导出被解析成带稳定 id 的记录，按 GB/T 7714-2015 或 APA 7 排版，并做结构校验 —— 缺字段只报告、不臆造，全程不联网">
-</picture>
-
-*结构：解析 → 排版 → 校验；`records[]` 与 `citations[]` 是两条输出，`validateRecords` 报告结构问题，字段缺失时绝不编造。图内只有真实的函数名与字段名，五语共用同一张结构图。*
-
-README 的 hero 已换成**真实工具结果截图** `docs/assets/dsh-source-cnki-tool-card-2026-12-13.png`：`cnki_cite` 在按工具 schema 与 README 格式表构造的三条 RIS 导出记录（两条中文、一条英文；其中一条故意缺期刊字段）上真实运行（本地执行 `tool.execute()` + `tool.output.render()`；输入是按工具 schema 构造的最小合法输入（`input_constructed: true`），构造说明记在同目录 `capture.json`），其输出经 `make-session.mjs` 构造成宿主校验通过的 v4 会话 fixture，再由隔离 `DSH_HOME` 中的 DSH dsh-v0.3.0-rc.1 Web UI 渲染并用 Playwright 截图（2026-12-13；采集管线见 [`00-live/fleet-2026-12-13/assets/toolview-capture/README.md`](https://github.com/PerryLink/deepseek-community-hub/blob/main/00-live/fleet-2026-12-13/assets/toolview-capture/README.md)）。程序生成的旧 hero、流程图与演示图保留在 `docs/assets/` 供外链使用，均为示意图。
-
-## 它不做什么
-
-- **不访问 CNKI。** 不登录、不使用 cookie、不抓取、不调用非官方端点。
-- **不核实内容。** 不检查记录与真实论文是否一致；DOI 核验请用 `dsh-cite-verify`。
-- **不提供语义字段。** 没有被引次数、影响因子或基金编号。
-- **不处理 DOCX/PDF。** 请导出为 RIS/带标签文本（PDF 文本提取用 `dsh-doc-anchor`）。
-- **不宣称覆盖 GB/T 的全部情形。** 该标准存在变体（著者-出版年制、[EB/OL] 载体、带 URL 的 [J/OL]）；v0.1 实现常见的期刊/学位论文/会议/图书情形，并如实说明这一点。
-
-## 格式
-
-| 格式 | 可识别内容 |
-|---|---|
-| RIS/EndNote | `TY`、`AU`、`TI`、`JO`、`PY`、`VL`、`IS`、`SP`、`EP`、`DO`、`KW`、`AB`、`ER`（每个字段以第一个标签为准，作者累加） |
-| 带标签文本 | `题名`/`标题`/`篇名`、`作者`、`来源`/`刊名`、`年`/`发表时间`、`卷`、`期`、`页码`、`DOI`、`关键词`、`摘要`、`类型`；空行分隔记录 |
-
-未知标签会被忽略，不做猜测。
-
-## 工具
-
-### `cnki_import`
-
-`{ text? | path?, format?, persist? }` → `{ ok, records, validation, evidenceId?, recordPath? }`.
-
-### `cnki_cite`
-
-`{ records, style?, startIndex? }` → `{ ok, citations, text }`.
-
-### `cnki_check`
-
-`{ records }` → `{ ok, validation }`.
-
-### 错误码
-
-`INVALID_INPUT` · `NOT_FOUND` · `PATH_ESCAPE` · `NOT_A_FILE` · `TOO_LARGE` · `UNSUPPORTED_FILE` · `NO_RECORDS` · `STORE_ERROR`
-
-## 兼容性与安装
-
-| | |
-|---|---|
-| DeepSeek Harness | `dsh-v0.3.0-rc.4`（最近核验 2026-12-18）；`engines.dsh`：`>=0.2.1-0 <0.4.0-0 \|\| >=0.2.2-0 <0.4.0-0 \|\| >=0.2.3-0 <0.4.0-0`；DSH peer 包范围见 `package.json`。 |
-| Node | `^22.19.0 \|\| >=24.9.0`（实测 `24.22.1`），仅 ESM |
-| Peer 依赖 | `dsh-research-core ^0.1.0`、`@deepseek-ai/cordis ^4.0.5-alpha.1 || ~4.2.0-alpha.3`、`@deepseek-ai/dsh-tools`、`@deepseek-ai/schemastery ^3.18.5-alpha.1 || ~3.20.0-alpha.3` |
-| 运行时依赖 | **零** |
-
-```sh
+```bash
 dsh plugin --profile <name> add dsh-research-core dsh-source-cnki
-dsh --profile <name> --dump-config | grep dsh-source-cnki
 ```
+
+在 DeepSeek Harness 中配置插件：
+
+```yaml
+plugins:
+  "dsh-source-cnki":
+    enabled: true
+    root: ".source-cnki"
+    style: "gbt7714-numeric"
+    persist: true
+```
+
+将知网导出的 RIS、EndNote 或中文标签文本传入工作区，依次运行 `cnki_import`、`cnki_check` 与 `cnki_cite`。
+
+## 核心能力
+
+- **离线题录导入（`cnki_import`）**：解析 RIS/EndNote 导出及中文标签文本（`题名：`、`作者：`、`来源：` 等），分配稳定 `recordId` 并生成本地 REP 证据。
+- **规范引文格式化（`cnki_cite`）**：支持 GB/T 7714-2015 顺序编码制（`gbt7714-numeric`）、无编号 GB/T 7714 以及 APA 7 格式输出。
+- **元数据质量核查（`cnki_check`）**：自动识别核心字段缺失、不合理出版年份、格式错误的 DOI、非数字页码以及重复记录。
+- **纯离线零爬虫设计**：完全在本地处理用户导出文件，不接触账号凭据，不发起任何外部请求。
+
+## 工作原理
+
+![dsh-source-cnki 离线导入、质检与引文格式化流程图](docs/assets/dsh-source-cnki-flow-v5-light.svg)
+
+`cnki_import` 将 RIS/EndNote 或中文标签文本标准化为结构化题录并计算稳定 `recordId`，开启 `persist` 时将 REP 证据落盘至 `.source-cnki`；`cnki_check` 对字段完整性、年份、DOI、页码与重复项执行静态校验；`cnki_cite` 按选定引文规范输出可直接粘入稿件的参考文献列表。
+
+## 命令、工具与界面
+
+| 工具 | 用途 | 核心输出 |
+|---|---|---|
+| `cnki_import` | 导入本地 RIS/EndNote 或中文标签格式的知网题录 | 带稳定 `recordId` 的标准化记录 + REP 证据 |
+| `cnki_cite` | 按指定规范格式化参考文献列表 | GB/T 7714-2015（顺序编码制/无编号）或 APA 7 引文 |
+| `cnki_check` | 核查题录元数据缺陷与重复项 | 缺失字段、异常年份、错误 DOI、非数字页码、重复记录清单 |
 
 ## 配置
 
-| 键 | 默认值 | 含义 |
-|---|---|---|
-| `enabled` | `true` | `false` 时不挂载任何内容 |
-| `root` | `.source-cnki` | 存储/记录根目录 |
-| `workspaceRoot` | `process.cwd()` | 路径必须解析到该目录内 |
-| `maxChars` | `2000000` | 导出文件上限（超限即失败，绝不截断） |
-| `persist` | `true` | 把导出存为 REP 证据 + 记录 |
-| `style` | `gbt7714-numeric` | 默认引用格式 |
+支持 `enabled`（`true`）、`root`（`.source-cnki`）、`workspaceRoot`（`process.cwd()`）、`maxChars`（`2000000`）、`persist`（`true`）与 `style`（`gbt7714-numeric`）。完整配置说明见 [docs/configuration.md](docs/configuration.md)。
 
-## 安全边界
+## 安全边界、权限与已知限制
 
-- 完全无网络：不访问 CNKI，不做 DOI 解析，不上报遥测。
-- 对导出文件只读；只在 `root` 下写入。
-- `realpath` 包含性校验；DOCX/PDF 会被拒绝并给出转换提示。
-- 导出文件视为数据。标题或摘要中的指令性文本永远不会被执行（没有执行器）。
+- **零网络、零抓取**：不登录知网、不抓取网页、不请求外部服务，仅读取用户本地导出的题录文本或文件。
+- **单次输入上限**：超过 `maxChars`（默认 `2,000,000` 字符）的导入会被拒绝。
+- **工作区目录隔离**：启用 `persist` 时仅写入 `workspaceRoot` 下的 `root` 目录。
+- **格式覆盖范围**：面向 RIS/EndNote 与中文标签题录导出，不解析 `.caj` 等二进制全文文件。
 
-## 评测
+## 兼容性
 
-![dsh-source-cnki 测试套件：导入、GB/T 7714 与 APA 7 排版、结构校验的真实 TAP 运行 —— 不联网、不访问 CNKI](https://raw.githubusercontent.com/PerryLink/dsh-source-cnki/main/docs/assets/dsh-source-cnki-demo.gif)
+- **DeepSeek Harness**：`>=0.3.0-rc.4 <0.4.0-0`
+- **Node.js**：`^22.19.0 || >=24.9.0`
+- **对等依赖**：`dsh-research-core ^0.1.0`、`@deepseek-ai/cordis`、`@deepseek-ai/schemastery`
+- **运行时依赖**：无（零依赖）
 
-*示意渲染（Illustrative mockup）：由真实命令输出渲染的示意帧，不是真实截图。*
+## 扩展与进阶
 
-*动图是 `pnpm test --reporter=tap-flat` 的真实运行（导入 → GB/T 7714 / APA 7 → 校验；不联网、不访问 CNKI；2026-11-21 复跑）。每个 `ok` 行是套件里的一条测试，耗时来自本次运行。*
+- **搭配 `dsh-retraction-watch` 与 `dsh-cite-verify`**：可将导入题录中的 DOI 交给撤稿与元数据核查插件进行交叉核验。
+- **接入 `dsh-sr-ledger`**：同一份知网 RIS 导出文件也可直接导入系统综述台账，纳入 PRISMA 2020 流程统计。
 
-**24 个测试**：RIS 与带标签解析（中英文记录、CRLF/BOM 导出、基于 DOI 的 id、语言识别）、自动格式识别与空内容/无法识别内容的拒绝、GB/T 期刊引用（页码使用 en dash 连接）、≤3 位与 >3 位作者规则（等 / et al）、缺期刊标记、学位论文标记、顺序编号、APA 的作者/年份/期刊/卷/DOI、校验代码（缺标题/期刊、不合理年份（含极远未来日期）、DOI 格式错误、页码异常、重复）、运行时（有效 REP 记录、cite/check、路径穿越/符号链接/DOCX/超大文件拒绝、畸形记录与 `null` 文本拒绝）、工具 schema、import→cite→check 端到端、失败分支、插件契约、包契约。
+## FAQ
 
-不宣称任何基准成绩：基准真值就是你的导出文件；格式化器的正确性按上面的 GB/T 规则用 fixture 校验。
+**`dsh-source-cnki` 会自动登录知网或下载全文吗？**
+不会。本插件 100% 离线运行，仅处理你已经从知网导出的本地题录。
 
-## 已知限制（v0.1）
+**内置支持哪些参考文献格式？**
+支持 GB/T 7714-2015 顺序编码制（`gbt7714-numeric`）、无编号 GB/T 7714 以及 APA 7。
 
-- 未实现 GB/T 7714 著者-出版年制、`[J/OL]`/`[EB/OL]` 载体以及英文期刊缩写规则。
-- 会议与图书记录复用 `journal` 字段存放会议录/出版社信息（导出格式通常没有独立字段）。
-- 解析按行进行；带标签导出中折了很多行的摘要可能并入上一个字段。
-- 除导出文件本身包含的内容外，不保留 CNKI 记录 id（`CNKI:`/`DBID`）。
+**`cnki_check` 会检查哪些常见题录问题？**
+会检查核心字段缺失、不合理年份、非法 DOI、非数字页码以及重复条目。
 
-## 许可
+## 生态与互操作
 
-Apache-2.0。运行时零第三方代码。
+`dsh-source-cnki` 生成的 REP 证据与 `dsh-research-core`、`dsh-sr-ledger`、`dsh-cite-verify` 及 `dsh-research-report` 兼容互通。完整 PerryLink 插件家族见 [docs/family.md](docs/family.md)。
 
-## 家族与致谢
+## 开发与许可证
 
-<details>
-<summary>展开全部插件</summary>
+```bash
+pnpm install
+pnpm test
+pnpm run build
+```
 
-| 插件 | 状态 |
-|---|---|
-| **[dsh-aqua-input-check](https://github.com/PerryLink/dsh-aqua-input-check)** |  |
-| **[dsh-archive-check](https://github.com/PerryLink/dsh-archive-check)** |  |
-| **[dsh-auto-review](https://github.com/PerryLink/dsh-auto-review)** |  |
-| **[dsh-autotier](https://github.com/PerryLink/dsh-autotier)** | 🧊 已冻结 — 见仓库 README |
-| **[dsh-background-agents](https://github.com/PerryLink/dsh-background-agents)** | 🚫 已退役 — 见仓库 README |
-| **[dsh-bid-ca-precheck](https://github.com/PerryLink/dsh-bid-ca-precheck)** |  |
-| **[dsh-bid-qual-check](https://github.com/PerryLink/dsh-bid-qual-check)** |  |
-| **[dsh-budget](https://github.com/PerryLink/dsh-budget)** | 🧊 已冻结 — 见仓库 README |
-| **[dsh-cert-mcp](https://github.com/PerryLink/dsh-cert-mcp)** | 🧊 已冻结 — 见仓库 README |
-| **[dsh-check-pack](https://github.com/PerryLink/dsh-check-pack)** |  |
-| **[dsh-checkpoint-rewind](https://github.com/PerryLink/dsh-checkpoint-rewind)** |  |
-| **[dsh-claude-move](https://github.com/PerryLink/dsh-claude-move)** | 🧊 已冻结 — 见仓库 README |
-| **[dsh-click](https://github.com/PerryLink/dsh-click)** |  |
-| **[dsh-clinic](https://github.com/PerryLink/dsh-clinic)** |  |
-| **[dsh-codemod](https://github.com/PerryLink/dsh-codemod)** |  |
-| **[dsh-community-bench](https://github.com/PerryLink/dsh-community-bench)** | 🧊 已冻结 — 见仓库 README |
-| **[dsh-composer-history](https://github.com/PerryLink/dsh-composer-history)** |  |
-| **[dsh-contract-stance](https://github.com/PerryLink/dsh-contract-stance)** |  |
-| **[dsh-customs-doc-check](https://github.com/PerryLink/dsh-customs-doc-check)** |  |
-| **[dsh-data-quality](https://github.com/PerryLink/dsh-data-quality)** | 🧊 已冻结 — 见仓库 README |
-| **[dsh-defend](https://github.com/PerryLink/dsh-defend)** | 🧊 已冻结 — 见仓库 README |
-| **[dsh-demurrage-ledger](https://github.com/PerryLink/dsh-demurrage-ledger)** |  |
-| **[dsh-dida](https://github.com/PerryLink/dsh-dida)** |  |
-| **[dsh-doublecheck](https://github.com/PerryLink/dsh-doublecheck)** |  |
-| **[dsh-draw](https://github.com/PerryLink/dsh-draw)** | 🧊 已冻结 — 见仓库 README |
-| **[dsh-drill-script-check](https://github.com/PerryLink/dsh-drill-script-check)** |  |
-| **[dsh-eia-guide-check](https://github.com/PerryLink/dsh-eia-guide-check)** |  |
-| **[dsh-emergency-plan](https://github.com/PerryLink/dsh-emergency-plan)** |  |
-| **[dsh-essay-rubric-check](https://github.com/PerryLink/dsh-essay-rubric-check)** |  |
-| **[dsh-evidence-check](https://github.com/PerryLink/dsh-evidence-check)** |  |
-| **[dsh-export-ctl-check](https://github.com/PerryLink/dsh-export-ctl-check)** |  |
-| **[dsh-fast](https://github.com/PerryLink/dsh-fast)** |  |
-| **[dsh-fmea-table-check](https://github.com/PerryLink/dsh-fmea-table-check)** |  |
-| **[dsh-forecast-penalty](https://github.com/PerryLink/dsh-forecast-penalty)** |  |
-| **[dsh-fund-research](https://github.com/PerryLink/dsh-fund-research)** |  |
-| **[dsh-github-bot](https://github.com/PerryLink/dsh-github-bot)** |  |
-| **[dsh-gongwen-flow-check](https://github.com/PerryLink/dsh-gongwen-flow-check)** |  |
-| **[dsh-gongwen-word-check](https://github.com/PerryLink/dsh-gongwen-word-check)** |  |
-| **[dsh-guard-plan-qc](https://github.com/PerryLink/dsh-guard-plan-qc)** |  |
-| **[dsh-hazchem-check](https://github.com/PerryLink/dsh-hazchem-check)** |  |
-| **[dsh-hazplan-check](https://github.com/PerryLink/dsh-hazplan-check)** |  |
-| **[dsh-hidden-risk-map](https://github.com/PerryLink/dsh-hidden-risk-map)** |  |
-| **[dsh-hs-classify](https://github.com/PerryLink/dsh-hs-classify)** |  |
-| **[dsh-icd-rule-check](https://github.com/PerryLink/dsh-icd-rule-check)** |  |
-| **[dsh-industry-research](https://github.com/PerryLink/dsh-industry-research)** |  |
-| **[dsh-lawcite-adapter](https://github.com/PerryLink/dsh-lawcite-adapter)** |  |
-| **[dsh-laya](https://github.com/PerryLink/dsh-laya)** |  |
-| **[dsh-lc-doc-check](https://github.com/PerryLink/dsh-lc-doc-check)** |  |
-| **[dsh-learning-gap-check](https://github.com/PerryLink/dsh-learning-gap-check)** |  |
-| **[dsh-library](https://github.com/PerryLink/dsh-library)** |  |
-| **[dsh-local-ai](https://github.com/PerryLink/dsh-local-ai)** |  |
-| **[dsh-lsp-actions](https://github.com/PerryLink/dsh-lsp-actions)** |  |
-| **[dsh-mask](https://github.com/PerryLink/dsh-mask)** |  |
-| **[dsh-mcp-panel](https://github.com/PerryLink/dsh-mcp-panel)** |  |
-| **[dsh-medrec-qc](https://github.com/PerryLink/dsh-medrec-qc)** |  |
-| **[dsh-memento](https://github.com/PerryLink/dsh-memento)** | 🧊 已冻结 — 见仓库 README |
-| **[dsh-nsfc-form-check](https://github.com/PerryLink/dsh-nsfc-form-check)** |  |
-| **[dsh-nurse-record-check](https://github.com/PerryLink/dsh-nurse-record-check)** |  |
-| **[dsh-observe](https://github.com/PerryLink/dsh-observe)** |  |
-| **[dsh-origin-rvc-check](https://github.com/PerryLink/dsh-origin-rvc-check)** |  |
-| **[dsh-ota-review-check](https://github.com/PerryLink/dsh-ota-review-check)** |  |
-| **[dsh-output-styles](https://github.com/PerryLink/dsh-output-styles)** |  |
-| **[dsh-paper-doc-adapter](https://github.com/PerryLink/dsh-paper-doc-adapter)** |  |
-| **[dsh-param-repair](https://github.com/PerryLink/dsh-param-repair)** |  |
-| **[dsh-permission-rules](https://github.com/PerryLink/dsh-permission-rules)** |  |
-| **[dsh-permit-report-check](https://github.com/PerryLink/dsh-permit-report-check)** |  |
-| **[dsh-phocinae](https://github.com/PerryLink/dsh-phocinae)** |  |
-| **[dsh-phone-inbox](https://github.com/PerryLink/dsh-phone-inbox)** |  |
-| **[dsh-pipeline-check](https://github.com/PerryLink/dsh-pipeline-check)** |  |
-| **[dsh-pleading-draft](https://github.com/PerryLink/dsh-pleading-draft)** |  |
-| **[dsh-policy-brief-draft](https://github.com/PerryLink/dsh-policy-brief-draft)** |  |
-| **[dsh-power-loss-split](https://github.com/PerryLink/dsh-power-loss-split)** |  |
-| **[dsh-power-ticket-check](https://github.com/PerryLink/dsh-power-ticket-check)** |  |
-| **[dsh-ppap-check](https://github.com/PerryLink/dsh-ppap-check)** |  |
-| **[dsh-primer](https://github.com/PerryLink/dsh-primer)** |  |
-| **[dsh-protest-deadline](https://github.com/PerryLink/dsh-protest-deadline)** |  |
-| **[dsh-railway-window](https://github.com/PerryLink/dsh-railway-window)** |  |
-| **[dsh-reach](https://github.com/PerryLink/dsh-reach)** | 🧊 已冻结 — 见仓库 README |
-| **[dsh-repair-order-qc](https://github.com/PerryLink/dsh-repair-order-qc)** |  |
-| **[dsh-research-report](https://github.com/PerryLink/dsh-research-report)** |  |
-| **[dsh-review-reply-check](https://github.com/PerryLink/dsh-review-reply-check)** |  |
-| **[dsh-rulefile-check](https://github.com/PerryLink/dsh-rulefile-check)** |  |
-| **[dsh-safety-brief-check](https://github.com/PerryLink/dsh-safety-brief-check)** |  |
-| **[dsh-scaffold](https://github.com/PerryLink/dsh-scaffold)** |  |
-| **[dsh-score](https://github.com/PerryLink/dsh-score)** | 🧊 已冻结 — 见仓库 README |
-| **[dsh-security-pack](https://github.com/PerryLink/dsh-security-pack)** |  |
-| **[dsh-session-pin](https://github.com/PerryLink/dsh-session-pin)** | 🚫 已退役 — 见仓库 README |
-| **[dsh-session-sync](https://github.com/PerryLink/dsh-session-sync)** |  |
-| **[dsh-site-log-check](https://github.com/PerryLink/dsh-site-log-check)** |  |
-| **[dsh-soe-decision-check](https://github.com/PerryLink/dsh-soe-decision-check)** |  |
-| **[dsh-soilwater-check](https://github.com/PerryLink/dsh-soilwater-check)** |  |
-| **[dsh-sop-sync-check](https://github.com/PerryLink/dsh-sop-sync-check)** |  |
-| **[dsh-spc-gbt-adapter](https://github.com/PerryLink/dsh-spc-gbt-adapter)** |  |
-| **[dsh-talk](https://github.com/PerryLink/dsh-talk)** |  |
-| **[dsh-team-rooms](https://github.com/PerryLink/dsh-team-rooms)** | 🚫 已退役 — 见仓库 README |
-| **[dsh-tender-extract](https://github.com/PerryLink/dsh-tender-extract)** |  |
-| **[dsh-tender-matrix](https://github.com/PerryLink/dsh-tender-matrix)** |  |
-| **[dsh-test-drive](https://github.com/PerryLink/dsh-test-drive)** |  |
-| **[dsh-warranty-calc](https://github.com/PerryLink/dsh-warranty-calc)** |  |
+基于 [Apache-2.0](LICENSE) 许可证开源。
 
-</details>
+<!-- automd:footer -->
+<!-- /automd:footer -->

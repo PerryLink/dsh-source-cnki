@@ -21,6 +21,10 @@ Versión actual `0.1.16`.
 
 ---
 
+<!-- automd:npm-downloads -->
+> Descargas acumuladas en npm: **3,694** (2026-11-08 a 2026-12-21, [API oficial](https://api.npmjs.org/downloads/point/2026-11-08:2026-12-21/dsh-source-cnki); conteo bruto de npm incl. CI/espejos/bots)
+<!-- /automd:npm-downloads -->
+
 ## Decisión de alcance (léelo primero)
 
 CNKI no tiene una API pública para este propósito. Por eso este plugin **no** inicia sesión, no hace scraping ni sortea ningún control de acceso. Tú exportas los registros (texto etiquetado RIS/estilo EndNote, o texto etiquetado con `题名：`/`作者：`/`来源：`), y el plugin trabaja sobre esa exportación. Si tu exportación carece de un campo, el plugin dice "missing" — nunca inventa una revista, año, volumen, rango de páginas ni DOI.

@@ -1,6 +1,7 @@
 {
   "meta": {
     "title": "中文文献来源",
-    "description": "中文文献记录：导入你自己的导出文件，按 GB/T 7714 引用，检查元数据——全程不抓取 CNKI。读取 RIS/EndNote 风格或带标签的文本导出，分配稳定记录 id。"
+    "description": "面向 DeepSeek Harness 的本地中文文献导入与引文工具：解析用户导出的 RIS、EndNote 与标签文本，生成 GB/T 7714-2015 或 APA 7 引文并校验元数据。",
+    "detail": "提供 cnki_import、cnki_cite 与 cnki_check 三个本地工具，分配稳定记录 ID、校验缺失字段与重复条目，并将导出文本保存为不可变 REP 证据。"
   }
 }

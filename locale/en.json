@@ -1,6 +1,7 @@
 {
   "meta": {
-    "title": "CNKI Source",
-    "description": "Chinese-literature records: import your export, cite it in GB/T 7714, check the metadata — without scraping CNKI."
+    "title": "Chinese Literature Source",
+    "description": "Local Chinese-literature bibliography plugin for DeepSeek Harness: imports user-exported RIS, EndNote, and labeled text, formats GB/T 7714-2015 or APA 7 citations, and validates metadata.",
+    "detail": "Provides cnki_import, cnki_cite, and cnki_check to assign stable record IDs, validate missing fields and duplicates, and store imported bibliography exports as immutable REP evidence."
   }
 }

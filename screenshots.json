@@ -1,30 +1,9 @@
 [
   {
-    "path": "docs/assets/dsh-source-cnki-hero-en-light.webp",
-    "kind": "hero",
-    "alt": "dsh-source-cnki generated hero banner (English, light)",
-    "caption": "Illustrative mockup: generated hero banner retained for external links; the README hero is now the real tool-result-card screenshot.",
-    "illustrative": true
-  },
-  {
-    "path": "docs/assets/dsh-source-cnki-hero-zh-light.webp",
-    "kind": "hero",
-    "alt": "dsh-source-cnki generated hero banner (Chinese, light)",
-    "caption": "Illustrative mockup: generated hero banner retained for external links; the README hero is now the real tool-result-card screenshot.",
-    "illustrative": true
-  },
-  {
-    "path": "docs/assets/dsh-source-cnki-demo.gif",
-    "kind": "demo",
-    "alt": "Animated dsh-source-cnki terminal session",
-    "caption": "Illustrative mockup: generated demo frames retained for external links.",
-    "illustrative": true
-  },
-  {
     "path": "docs/assets/dsh-source-cnki-tool-card-2026-12-13.png",
     "kind": "tool-result-card",
-    "alt": "dsh-source-cnki real tool-result card: the cnki_cite call expanded in the DeepSeek Harness Web UI, showing its input arguments and the tool's genuine the structural validation result (3 records, 1 missing the journal field, reported as missing_journal instead of inventing a name) and the three GB/T 7714-2015 \u987a\u5e8f\u7f16\u7801\u5236 references (Chinese and Western author rules)",
-    "caption": "Real screenshot (2026-12-13, DSH <code>dsh-v0.3.0-rc.1</code>): the Web UI rendering of the <code>cnki_cite</code> tool result \u2014 the input is three RIS export records constructed from the tool schema and the README format table (two Chinese, one English; one deliberately omits the journal field) and the output is the tool's genuine the structural validation result (3 records, 1 missing the journal field, reported as missing_journal instead of inventing a name) and the three GB/T 7714-2015 \u987a\u5e8f\u7f16\u7801\u5236 references (Chinese and Western author rules). The session is a fixture built from the real tool output and loaded by the host, not a mockup.",
+    "alt": "dsh-source-cnki real tool-result card: the cnki_cite call expanded in the DeepSeek Harness Web UI, showing structural validation and three GB/T 7714-2015 references",
+    "caption": "Real screenshot (2026-12-13, DSH dsh-v0.3.0-rc.1): the Web UI rendering of the cnki_cite tool result — 3 RIS export records validated (reporting missing_journal) and formatted as GB/T 7714-2015 顺序编码制 references.",
     "real": true,
     "input_constructed": true,
     "dsh_version": "dsh-v0.3.0-rc.1",
