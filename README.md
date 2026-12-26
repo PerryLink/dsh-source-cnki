@@ -39,7 +39,9 @@ plugins:
     persist: true
 ```
 
-Export records from CNKI as RIS, EndNote, or labeled text, then run `cnki_import`, `cnki_check`, and `cnki_cite`.
+Export records from CNKI as RIS, EndNote, or labeled text, then run `cnki_import`, `cnki_check`, and `cnki_cite` — for example, ask in chat: *"Import `./cnki-export.ris` with `cnki_import`, audit metadata with `cnki_check`, and format GB/T 7714-2015 citations with `cnki_cite`."*
+
+> **Offline-only scope**: This plugin never logs into CNKI or scrapes web pages; it strictly parses bibliographic files or labeled text you export locally.
 
 ## Core Capabilities
 

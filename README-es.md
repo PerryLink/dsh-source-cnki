@@ -91,6 +91,8 @@ Las etiquetas desconocidas se ignoran, no se adivinan.
 ```sh
 dsh plugin --profile <name> add dsh-research-core dsh-source-cnki
 dsh --profile <name> --dump-config | grep dsh-source-cnki
+# Windows PowerShell
+dsh --profile <name> --dump-config | Select-String dsh-source-cnki
 ```
 
 ## Configuración
