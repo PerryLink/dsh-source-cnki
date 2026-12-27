@@ -31,6 +31,7 @@ export function makeCnkiCheckTool(runtime: SourceRuntime) {
       '',
       'Structural checks only: missing title/journal/year/authors, implausible year, malformed DOI, non-numeric pages, duplicate records, and journal records without volume or issue. It does not verify that the record matches the real paper (use dsh-cite-verify for DOIs).',
     ].join('\n'),
+    isConcurrencySafe: () => true,
     parameters: {
       records: { type: 'json', required: true, description: 'Records from cnki_import.' },
     },
@@ -43,7 +44,8 @@ export function makeCnkiCheckTool(runtime: SourceRuntime) {
         return [{ type: 'text', text: `cnki_check: ${result.validation.records} record(s), ${errors} error(s), ${result.validation.issues.length - errors} warning(s)` }]
       },
     },
-    async execute(args: unknown) {
+    async execute(args: unknown, exec?: { signal?: AbortSignal }) {
+      if (exec?.signal?.aborted) return { ok: false as const, error: { code: 'ABORTED', message: 'cnki_check aborted' } }
       const request = args as { records?: BibRecord[] }
       try {
         return { ok: true as const, validation: runtime.check(request.records ?? []) as never }

@@ -35,6 +35,7 @@ export function makeCnkiImportTool(runtime: SourceRuntime) {
       '',
       'Missing fields are reported as missing, never guessed. The export is stored as REP evidence when persist is on.',
     ].join('\n'),
+    isConcurrencySafe: (args: unknown) => (args as { persist?: boolean } | undefined)?.persist === false,
     parameters: {
       text: { type: 'string', description: 'Export text (mutually exclusive with path).' },
       path: { type: 'string', description: 'Workspace-relative .ris/.txt/.md export file.' },
@@ -49,7 +50,8 @@ export function makeCnkiImportTool(runtime: SourceRuntime) {
         return [{ type: 'text', text: `cnki_import: ${result.records.length} record(s); ${result.validation.issues.length} validation issue(s); structural ${result.validation.ok ? 'ok' : 'has errors'}` }]
       },
     },
-    async execute(args: unknown) {
+    async execute(args: unknown, exec?: { signal?: AbortSignal }) {
+      if (exec?.signal?.aborted) return { ok: false as const, error: { code: 'ABORTED', message: 'cnki_import cancelled' } }
       const request = args as { text?: string; path?: string; format?: 'auto' | 'ris' | 'labeled'; persist?: boolean }
       try {
         const result = await runtime.import({

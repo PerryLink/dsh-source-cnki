@@ -100,7 +100,7 @@ function assertRecords(value: unknown): BibRecord[] {
 export class SourceRuntime {
   readonly config: ResolvedConfig
 
-  readonly #service: EvidencePort | undefined
+  #service: EvidencePort | undefined
   readonly #now: () => Date
   #store: EvidenceStore | undefined
 
@@ -108,6 +108,11 @@ export class SourceRuntime {
     this.config = options.config
     this.#service = options.service
     this.#now = options.now ?? (() => new Date())
+  }
+
+  /** Dynamically bind or unbind `ctx.researchEvidence` on late mount / unload. */
+  setService(service: EvidencePort | undefined): void {
+    this.#service = service
   }
 
   /** Current ISO timestamp. */

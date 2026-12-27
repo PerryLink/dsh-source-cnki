@@ -32,6 +32,7 @@ export function makeCnkiCiteTool(runtime: SourceRuntime) {
       '',
       'Styles: `gbt7714-numeric` (顺序编码制, default), `gbt7714` (same without the [n] prefix), `apa` (7th). Only fields present in the record are emitted — no publisher, place or page range is invented; author lists follow GB/T (≤3 all, otherwise first 3 + 等/et al) and APA (Surname, I.) rules.',
     ].join('\n'),
+    isConcurrencySafe: () => true,
     parameters: {
       records: { type: 'json', required: true, description: 'Records from cnki_import.' },
       style: { type: 'string', enum: ['gbt7714', 'gbt7714-numeric', 'apa'], description: 'Citation style.' },
@@ -45,7 +46,8 @@ export function makeCnkiCiteTool(runtime: SourceRuntime) {
         return [{ type: 'text', text: result.text }]
       },
     },
-    async execute(args: unknown) {
+    async execute(args: unknown, exec?: { signal?: AbortSignal }) {
+      if (exec?.signal?.aborted) return { ok: false as const, error: { code: 'ABORTED', message: 'cnki_cite aborted' } }
       const request = args as { records?: BibRecord[]; style?: 'gbt7714' | 'gbt7714-numeric' | 'apa'; startIndex?: number }
       try {
         const citations = runtime.cite(request.records ?? [], {
