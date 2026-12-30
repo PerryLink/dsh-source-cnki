@@ -16,6 +16,7 @@ import { SourceRuntime, type EvidencePort } from './runtime.ts'
 import { makeCnkiCheckTool } from './tools/cnki-check.ts'
 import { makeCnkiCiteTool } from './tools/cnki-cite.ts'
 import { makeCnkiImportTool } from './tools/cnki-import.ts'
+import { isFiberLive } from '@perrylink/dsh-core/runtime/lifecycle'
 
 /** Cordis plugin name. */
 export const name = 'source-cnki'
@@ -45,8 +46,8 @@ export { makeCnkiCheckTool } from './tools/cnki-check.ts'
  * @param config - raw plugin config.
  */
 export function apply(ctx: Context, config: ConfigShape): void {
+  if (!isFiberLive(ctx)) return
   const fiber = (ctx as { fiber?: { isDisposed?: boolean; signal?: AbortSignal } }).fiber
-  if (fiber?.isDisposed || fiber?.signal?.aborted) return
   const resolved = resolveConfig(config)
   const logger = ctx.logger('source-cnki')
   if (!resolved.enabled) {
