@@ -229,9 +229,9 @@ export class SourceRuntime {
       const record = await port.buildRecord({ evidenceIds: [evidence.evidenceId] })
       if (!validateRep(record).ok) throw new SourceError('STORE_ERROR', 'refusing to write an invalid REP record')
       const directory = path.join(this.config.root, 'records')
-      await mkdir(directory, { recursive: true })
+      await mkdir(directory, { recursive: true, mode: 0o700 })
       const file = path.join(directory, `${evidence.evidenceId}.rep.json`)
-      await writeFile(file, `${JSON.stringify(record, null, 2)}\n`, 'utf8')
+      await writeFile(file, `${JSON.stringify(record, null, 2)}\n`, { encoding: 'utf8', mode: 0o600 })
       return { records, validation, evidenceId: evidence.evidenceId, recordPath: file }
     } catch (error) {
       if (error instanceof SourceError) throw error
