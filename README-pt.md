@@ -12,7 +12,7 @@ Versão atual `0.1.18`.
 
 *Sem login, sem scraping, sem API do CNKI (não há nenhuma pública para este uso). O plugin lê exportações RIS/estilo EndNote ou texto rotulado, atribui ids de registro estáveis, formata GB/T 7714-2015 (顺序编码制) ou APA 7, e executa validação estrutural.*
 
-[English](README-en.md) · [简体中文](README-zh.md) · [Español](README-es.md) · [Português](README-pt.md) · [हिन्दी](README-hi.md)
+[简体中文](README.md) · [繁體中文](README-zh-TW.md) · [English](README-en.md) · [日本語](README-ja.md) · [한국어](README-ko.md) · [हिन्दी](README-hi.md) · [Español](README-es.md) · [Português](README-pt.md) · [Français](README-fr.md) · [Deutsch](README-de.md) · [Русский](README-ru.md)
 
 [![License](https://img.shields.io/badge/license-Apache%202.0-blue.svg)](LICENSE)
 [![Node](https://img.shields.io/badge/node-%5E22.19.0%20%7C%7C%20%3E%3D24.9.0-brightgreen.svg)]()

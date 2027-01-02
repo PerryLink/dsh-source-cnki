@@ -1,73 +1,111 @@
 # dsh-source-cnki
 
-[![npm version](https://img.shields.io/npm/v/dsh-source-cnki?style=flat-square&labelColor=2B3245&color=CB3837)](https://www.npmjs.com/package/dsh-source-cnki)
-[![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-3366CC?style=flat-square&labelColor=2B3245)](LICENSE)
-[![dshfind downloads](https://dshfind.com/api/badge/PerryLink/dsh-source-cnki?metric=downloads)](https://dshfind.com/plugins/PerryLink/dsh-source-cnki?ref=badge)
+[简体中文](README.md) · [繁體中文](README-zh-TW.md) · [English](README-en.md) · [日本語](README-ja.md) · [한국어](README-ko.md) · [हिन्दी](README-hi.md) · [Español](README-es.md) · [Português](README-pt.md) · [Français](README-fr.md) · [Deutsch](README-de.md) · [Русский](README-ru.md)
 
-[简体中文](README.md) · [English](README-en.md) · [Español](README-es.md) · [Português](README-pt.md) · [हिन्दी](README-hi.md)
+**Import user-exported CNKI bibliographic records offline, format GB/T 7714-2015 or APA 7 citations, and audit metadata quality.**
 
-**Local Chinese-literature bibliography tooling for DeepSeek Harness: imports user-provided RIS, EndNote, and labeled text exports into stable records, formats GB/T 7714-2015 or APA 7 citations, validates metadata, and stores REP evidence.**
+![dsh-source-cnki tool-result card in DeepSeek Harness Web UI](docs/assets/dsh-source-cnki-tool-card-2026-12-13.png)
 
 <!-- automd:compat -->
-> Compatibility: DSH `>=0.3.0-rc.4 <0.4.0-0 || >=0.4.0-alpha.1 <0.5.0-0` · Node `>=24.9.0 <25 || >=26.13.1` · License `Apache-2.0`
+DSH `>=0.4.0-rc.1 <0.5.0-0` (adapted for `0.4.1-alpha.1` PTC default mode) · Node `^24.22.3 || >=26.13.1` · Apache-2.0 · Zero runtime dependencies
 <!-- /automd:compat -->
 
-> Community plugin maintained by PerryLink (not affiliated with DeepSeek).
+### Try This First
+
+> Import `./cnki-export.ris` with `cnki_import`, audit metadata quality with `cnki_check`, and format GB/T 7714-2015 citations with `cnki_cite`.
+
+## Overview
+
+`dsh-source-cnki` processes CNKI bibliographic exports that you have already downloaded locally (RIS/EndNote files or Chinese labeled text such as `题名：` / `作者：` / `来源：`). It assigns deterministic `recordId` values, emits REP evidence entries, formats citations in GB/T 7714-2015 (numbered or unnumbered) or APA 7, and flags missing fields, implausible years, malformed DOIs, non-numeric page ranges, and duplicates — completely offline with zero CNKI login or scraping.
 
 ## Quick Start
 
-1. Install in your DSH profile:
+Install the plugin and its `dsh-research-core` peer:
 
 ```bash
-dsh plugin --profile <name> add dsh-source-cnki
+dsh plugin --profile <name> add dsh-research-core dsh-source-cnki
 ```
 
-2. Verify the plugin is mounted:
+Configure the plugin in DeepSeek Harness:
 
-```bash
-# macOS / Linux
-dsh --profile <name> --dump-config | grep -A4 'perrylink-source-cnki'
-# Windows PowerShell
-dsh --profile <name> --dump-config | Select-String 'perrylink-source-cnki' -Context 0,4
+```yaml
+plugins:
+  "dsh-source-cnki":
+    enabled: true
+    root: ".source-cnki"
+    style: "gbt7714-numeric"
+    persist: true
 ```
 
-3. Uninstall anytime:
+Export records from CNKI as RIS, EndNote, or labeled text, then run `cnki_import`, `cnki_check`, and `cnki_cite` — for example, ask in chat: *"Import `./cnki-export.ris` with `cnki_import`, audit metadata with `cnki_check`, and format GB/T 7714-2015 citations with `cnki_cite`."*
 
-```bash
-dsh plugin --profile <name> remove dsh-source-cnki
-```
+> **Offline-only scope**: This plugin never logs into CNKI or scrapes web pages; it strictly parses bibliographic files or labeled text you export locally.
 
-### Try this first after install
+## Core Capabilities
 
-> Use dsh-source-cnki to run a quick dry-run check on my current workspace and summarize the results.
+- **Offline CNKI record import (`cnki_import`)**: Parses RIS/EndNote exports and Chinese labeled fields (`题名：`, `作者：`, `来源：`, etc.), assigns stable `recordId` identifiers, and stores REP evidence records locally.
+- **Standardized citation formatting (`cnki_cite`)**: Renders imported records in GB/T 7714-2015 sequential numbering (`gbt7714-numeric`), unnumbered GB/T 7714, or APA 7.
+- **Metadata quality audit (`cnki_check`)**: Detects missing core bibliographic fields, implausible publication years, malformed DOIs, non-numeric page ranges, and duplicate entries before submission.
+- **Zero-network architecture**: Operates strictly on user-supplied local exports with no CNKI credentials, browser automation, or remote requests.
 
-### Install from DSH Desktop Marketplace
+## How It Works
 
-Browse all PerryLink plugins inside DSH Desktop: **Marketplace -> Sources -> Add Source -> paste** `https://perrylink-dsh-catalog.perrylink.workers.dev/catalog-source.json` **-> Select**. Installation still goes through npm identity verification and your confirmation.
+![dsh-source-cnki offline import, quality check, and citation formatting workflow](docs/assets/dsh-source-cnki-flow-v5-light.svg)
 
-## Tools & Capabilities
+`cnki_import` normalizes exported RIS/EndNote or Chinese labeled records into structured bibliographic items with stable `recordId` hashes and persists REP evidence under `.source-cnki` when `persist` is enabled. `cnki_check` validates field completeness, year ranges, DOI syntax, page numbers, and deduplication keys, while `cnki_cite` formats the verified records using the configured citation style.
 
-| Tool | Permission / Risk | Purpose |
-| --- | --- | --- |
+## Commands, Tools & UI
+
+| Tool | Purpose | Key Output |
+|---|---|---|
 | `cnki_import` | Import local RIS/EndNote or Chinese labeled CNKI exports | Normalized records with stable `recordId` + REP evidence |
 | `cnki_cite` | Format imported records as citations | GB/T 7714-2015 (numbered or unnumbered) or APA 7 reference list |
 | `cnki_check` | Audit imported CNKI records for bibliographic defects | Missing fields, implausible years, malformed DOIs, non-numeric pages, duplicates |
 
-## Permissions & Security Boundary
+## Configuration
 
-- **Declared Capabilities**: `tools:register`
-- **Local-First Execution**: Runs inside your local DeepSeek Harness runtime with zero telemetry sent to PerryLink.
-- **Compatibility**: DeepSeek Harness `>=0.3.0-rc.4 <0.4.0-0 || >=0.4.0-alpha.1 <0.5.0-0`, Node.js `>=24.9.0 <25 || >=26.13.1`.
+Supports `enabled` (`true`), `root` (`.source-cnki`), `workspaceRoot` (`process.cwd()`), `maxChars` (`2000000`), `persist` (`true`), and `style` (`gbt7714-numeric`). See [docs/configuration.md](docs/configuration.md) for the complete schema.
+
+## Security Boundaries, Permissions & Known Limitations
+
+- **Zero network access and no scraping**: Never logs into CNKI, scrapes web pages, or contacts external APIs; all inputs must be user-exported local text or files.
+- **Input size ceiling**: Rejects single imports exceeding `maxChars` (default `2,000,000` characters).
+- **Workspace-scoped persistence**: Writes only under `root` inside `workspaceRoot` when `persist` is enabled.
+- **Export format coverage**: Supports standard CNKI RIS/EndNote exports and labeled Chinese text; proprietary binary exports (such as `.caj` full text) are outside scope.
+
+## Compatibility
+
+- **DeepSeek Harness**: `>=0.4.0-rc.1 <0.5.0-0` (adapted for `0.4.1-alpha.1` PTC default mode)
+- **Node.js**: `^24.22.3 || >=26.13.1`
+- **Peer dependencies**: `dsh-research-core ^0.1.0`, `@deepseek-ai/cordis`, `@deepseek-ai/schemastery`, `@perrylink/dsh-core`
+- **Runtime dependencies**: None (zero dependencies)
+
+## Extensions & Advanced Usage
+
+- **Combine with `dsh-retraction-watch` and `dsh-cite-verify`**: Pass DOIs extracted from CNKI imports to cross-check retraction notices and Crossref metadata.
+- **Feed into `dsh-sr-ledger`**: Import the same RIS exports into a systematic-review ledger for PRISMA 2020 tracking.
+
+## FAQ
+
+**Does `dsh-source-cnki` download papers or log into my CNKI account?**
+No. It is 100% offline and only parses bibliographic exports you already saved locally.
+
+**Which citation styles are built in?**
+GB/T 7714-2015 sequential numbering (`gbt7714-numeric`), unnumbered GB/T 7714, and APA 7.
+
+**How are duplicate records detected?**
+`cnki_check` flags duplicate titles, DOIs, and normalized bibliographic entries so you can clean your bibliography before citing.
+
+## Ecosystem & Interoperability
+
+`dsh-source-cnki` produces REP evidence compatible with `dsh-research-core`, `dsh-sr-ledger`, `dsh-cite-verify`, and `dsh-research-report`. Explore the full catalog in [docs/family.md](docs/family.md).
 
 ## Development & License
 
 ```bash
 pnpm install
 pnpm test
+pnpm run build
 ```
 
-Released under the Apache-2.0 License.
-
-## DSH Compatibility
-
-- Verified compatible with **DeepSeek Harness `0.4.0-rc.1`** (Cordis 4.x lifecycle & plugin contract, `engines.dsh`: `>=0.3.0-rc.4 <0.4.0-0 || >=0.4.0-alpha.1 <0.5.0-0`).
+Licensed under the [Apache-2.0](LICENSE) license.
